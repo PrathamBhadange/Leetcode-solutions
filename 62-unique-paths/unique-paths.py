@@ -5,23 +5,17 @@ class Solution:
         for i in range(m):
             row = []
             for j in range(n):
-                row.append(-1)
+                row.append(0)
             dp.append(row)
 
-        def solve(i, j):
-            if i == m - 1 and j == n - 1:
-                return 1
+        for i in range(m):
+            dp[i][0] = 1
 
-            if i >= m or j >= n:
-                return 0
+        for j in range(n):
+            dp[0][j] = 1
 
-            if dp[i][j] != -1:
-                return dp[i][j]
+        for i in range(1, m):
+            for j in range(1, n):
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
 
-            right = solve(i, j + 1)
-            down = solve(i + 1, j)
-
-            dp[i][j] = right + down
-            return dp[i][j]
-
-        return solve(0, 0)
+        return dp[m - 1][n - 1]
